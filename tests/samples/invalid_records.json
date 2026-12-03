@@ -1,0 +1,23 @@
+[
+  {"name": "text that is not JSON", "raw": "this is not json", "expected_rule": "R1", "nifi_expected": "invalid"},
+  {"name": "missing country", "record": {"date": "2020-08-01", "new_cases": 1}, "expected_rule": "R2", "nifi_expected": "invalid"},
+  {"name": "missing date", "record": {"country": "Egypt", "new_cases": 1}, "expected_rule": "R2", "nifi_expected": "invalid"},
+  {"name": "empty country", "record": {"country": "", "date": "2020-05-01"}, "expected_rule": "R3", "nifi_expected": "?"},
+  {"name": "leading space in country", "record": {"country": " Azerbaijan", "date": "2020-05-01"}, "expected_rule": "R3", "nifi_expected": "?"},
+  {"name": "impossible date", "record": {"country": "Egypt", "date": "2020-13-45", "new_cases": 1}, "expected_rule": "R4", "nifi_expected": "invalid"},
+  {"name": "date in MM/DD/YYYY format", "record": {"country": "Egypt", "date": "05/01/2020"}, "expected_rule": "R4", "nifi_expected": "?"},
+  {"name": "text in a number field", "record": {"country": "Egypt", "date": "2020-05-02", "new_cases": "abc"}, "expected_rule": "R5", "nifi_expected": "invalid"},
+  {"name": "decimal in a number field", "record": {"country": "Egypt", "date": "2020-05-03", "new_cases": 1.5}, "expected_rule": "R5", "nifi_expected": "?"},
+  {"name": "unknown extra field", "record": {"country": "Egypt", "date": "2020-05-04", "foo": 1}, "expected_rule": "R6", "nifi_expected": "invalid"},
+  {"name": "negative new_cases", "record": {"country": "Egypt", "date": "2020-05-05", "new_cases": -5}, "expected_rule": "R7", "nifi_expected": "invalid"},
+  {"name": "negative total_deaths", "record": {"country": "Egypt", "date": "2020-05-06", "total_deaths": -154}, "expected_rule": "R7", "nifi_expected": "invalid"},
+  {"name": "not a country: Diamond Princess", "record": {"country": "Diamond Princess", "date": "2020-09-01", "total_cases": 700}, "expected_rule": "R9", "nifi_expected": "invalid"},
+  {"name": "not a country: Others", "record": {"country": "Others", "date": "2020-02-10", "total_cases": 7}, "expected_rule": "R9", "nifi_expected": "invalid"},
+  {"name": "not a country: MS Zaandam", "record": {"country": "MS Zaandam", "date": "2020-04-01", "total_cases": 9}, "expected_rule": "R9", "nifi_expected": "invalid"},
+  {"name": "alias not standardised: Mainland China", "record": {"country": "Mainland China", "date": "2020-02-01", "total_cases": 100}, "expected_rule": "R10", "nifi_expected": "cleaned"},
+  {"name": "alias not standardised: The Bahamas", "record": {"country": "The Bahamas", "date": "2020-06-01", "total_cases": 100}, "expected_rule": "R10", "nifi_expected": "cleaned"},
+  {"name": "deaths larger than cases", "record": {"country": "Egypt", "date": "2020-05-07", "total_cases": 10, "total_deaths": 50}, "expected_rule": "R12", "nifi_expected": "cleaned"},
+  {"name": "new_cases larger than total_cases", "record": {"country": "Egypt", "date": "2020-05-08", "new_cases": 500, "total_cases": 100}, "expected_rule": "R13", "nifi_expected": "cleaned"},
+  {"name": "date before the dataset starts", "record": {"country": "Egypt", "date": "2019-12-31"}, "expected_rule": "R14", "nifi_expected": "cleaned"},
+  {"name": "date after the dataset ends", "record": {"country": "Egypt", "date": "2021-06-15"}, "expected_rule": "R14", "nifi_expected": "cleaned"}
+]
