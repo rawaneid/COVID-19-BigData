@@ -1,0 +1,8 @@
+[
+  {"name": "full record", "record": {"country": "Afghanistan", "date": "2021-05-28", "new_cases": 764, "new_deaths": 12, "total_cases": 69130, "total_deaths": 2881, "total_recovered": 57119, "active_cases": 9130}, "nifi_expected": "cleaned"},
+  {"name": "unknown values stay null", "record": {"country": "France", "date": "2020-02-01", "new_cases": null, "new_deaths": null, "total_cases": 6, "total_deaths": null, "total_recovered": null, "active_cases": null}, "nifi_expected": "cleaned"},
+  {"name": "only required fields", "record": {"country": "Egypt", "date": "2020-03-01"}, "nifi_expected": "cleaned"},
+  {"name": "zero new cases is valid", "record": {"country": "Egypt", "date": "2020-03-02", "new_cases": 0, "new_deaths": 0, "total_cases": 2, "total_deaths": 0, "total_recovered": null, "active_cases": null}, "nifi_expected": "cleaned"},
+  {"name": "first day of a country, new_* are null", "record": {"country": "Italy", "date": "2020-01-31", "new_cases": null, "new_deaths": null, "total_cases": 2, "total_deaths": 0, "total_recovered": null, "active_cases": null}, "nifi_expected": "cleaned"},
+  {"name": "territory accepted (decision D2)", "record": {"country": "Hong Kong", "date": "2020-06-01", "new_cases": 2, "new_deaths": 0, "total_cases": 1085, "total_deaths": 4, "total_recovered": 1040, "active_cases": 41}, "nifi_expected": "cleaned"}
+]
