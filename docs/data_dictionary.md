@@ -1,7 +1,3 @@
-# Data Dictionary
-
-Owner: Member 4. This file describes every field in the project, from the raw CSV to the
-JSON message that Spark reads.
 
 ## 1. Raw dataset (`data/covid_19_data.csv`)
 

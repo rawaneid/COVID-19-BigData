@@ -141,8 +141,6 @@ stays `null`.
 
 ## 5. Data quality rules
 
-> **Assumption:** these rules were proposed by Member 3 and are pending confirmation by
-> Member 4 (`docs/data_quality_rules.md`). Update this table if they change.
 
 | Case | Rule | Where | Destination |
 |---|---|---|---|
@@ -262,8 +260,7 @@ py producer/producer.py data/covid_19_data.csv 2020-02-01 2020-02-20
 2. **Publish failures.** `failure` of `PublishKafka` goes to `invalid-log`, and from there
    to `covid-invalid`. A valid record that could not be published would therefore be
    stored as invalid. This is a temporary design.
-3. **Rules are not yet confirmed by Member 4** (section 5).
-4. `kafka-python` 3.x cannot connect to Kafka in this project; the producer needs
+3. `kafka-python` 3.x cannot connect to Kafka in this project; the producer needs
    `kafka-python>=2.0.2,<3`.
 
 ---
